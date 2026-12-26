@@ -21,6 +21,8 @@ const lab = d => `${d.week}. Hafta · ${C().days[d.slot]}`;
 const WD = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
 const clsBar = () => `<div class="bar seg" role="group" aria-label="Sınıf">${P.classes.map(c => `<button data-cls="${c.id}" aria-pressed="${c.id===cls}">${c.name}</button>`).join('')}<span class="crumb" style="margin-left:10px">${esc(C().name)}: ${['A','B','C'].map(k=>C().days[k]+' '+P.slots.find(x=>x.id===k).size+' saat').join(', ')}</span></div>`;
 const skillColor = s => (P.skills.find(k => k.id === s) || {}).color || 'var(--soft)';
+// İngilizce metinler lang="en" ile işaretlenir, sesli okuyucular doğru okusun
+const en = s => `<span lang="en">${esc(s)}</span>`;
 const chip = s => `<span class="chip" style="background:${skillColor(s)}">${esc((P.skills.find(k=>k.id===s)||{}).name||s)}</span>`;
 const codes = l => l.outcomes.join(', ');
 const defter = l => `Ders ${l.n} · ${l.title} · Kazanım: ${codes(l)}`;
@@ -48,8 +50,11 @@ function setTema(no) {
   P = PLANS.find(x => x.no === no) || P; store.set('tema', P.no);
   allDone = store.get('done2', {}); done = allDone[cls] || (allDone[cls] = {});
   weekNo = store.get('week', 1); dayId = store.get('day', P.days[0].id); sel = 1;
-  chrome();
-  if (/^#(ders|skill)-/.test(location.hash)) location.hash = 'plans'; else render();
+  const sekme = $('#tabs').contains(document.activeElement), acik = $('#side').classList.contains('open');
+  chrome(); menu(false);
+  for (const k in yer) delete yer[k];
+  if (/^#(ders|skill)-/.test(location.hash)) git('plans'); else { render(); if (acik) basa(); }
+  if (sekme) $(`[data-tema="${P.no}"]`).focus({ preventScroll: true });
 }
 
 function head(crumb, title, quote, who) {
@@ -66,13 +71,13 @@ function stepsHTML(l) {
 function detail(l) {
   const d = dayOf(l.n);
   return `<div class="detail">
-    <div class="top"><div><h3>Ders ${l.n} · ${esc(l.title)}</h3><div class="crumb">${esc(C().name)} · ${esc(lab(d))} · 35 dakika · ${l.skills.map(chip).join(' ')}</div></div>
-    <label><input type="checkbox" class="done" data-done="${l.n}" ${done[l.n]?'checked':''}> İşlendi</label></div>
-    <p class="ican">I can ${esc(l.ican)}</p>
+    <div class="top"><div><h2>Ders ${l.n} · ${en(l.title)}</h2><div class="crumb">${esc(C().name)} · ${esc(lab(d))} · 35 dakika · ${l.skills.map(chip).join(' ')}</div></div>
+    <label class="isl"><input type="checkbox" class="done" data-done="${l.n}" ${done[l.n]?'checked':''}> İşlendi</label></div>
+    <p class="ican" lang="en">I can ${esc(l.ican)}</p>
     <div class="kv"><b>Kazanım</b> <strong>${esc(codes(l))}</strong></div>
     <div class="kv"><b>Dil hedefi</b> ${esc(l.target)}</div>
     ${l.book ? `<div class="kv"><b>Ders kitabı</b> ${esc(l.book)}</div>` : ''}
-    <h4 style="margin:12px 0 4px">Akış</h4>${stepsHTML(l)}
+    <h3>Akış</h3>${stepsHTML(l)}
     <div class="kv"><b>Hazırla</b> ${esc(l.gather)}</div>
     ${l.copies ? `<div class="kv"><b>Fotokopi</b> ${esc(l.copies)}</div>` : ''}
     <div class="kv"><b>Materyal</b> ${links(l) || '<span class="crumb">Ders kitabı ve tahta</span>'}</div>
@@ -86,7 +91,7 @@ function detail(l) {
 function listDetail(nums, sel, title, crumb, quote, who, back) {
   const cur = nums.includes(sel) ? sel : nums[0];
   return head(crumb, title, quote, who) + clsBar() + `<div class="bar">${back||''}</div>
-  <div class="days"><div class="list">${nums.map(n => { const l = L(n); return `<button data-open="${n}" ${n===cur?'aria-current="true"':''}><b>Ders ${n}</b> ${done[n]?'<span class="ok">✓</span>':''}<small>${esc(l.title)}</small></button>`; }).join('')}</div>
+  <div class="days"><div class="list">${nums.map(n => { const l = L(n); return `<button data-open="${n}" ${n===cur?'aria-current="true"':''}><b>Ders ${n}</b> ${done[n]?'<span class="ok">✓</span>':''}<small lang="en">${esc(l.title)}</small></button>`; }).join('')}</div>
   ${detail(L(cur))}</div>`;
 }
 
@@ -97,9 +102,9 @@ const views = {
     `<p class="crumb">Bir derse dokunun, ayrıntısı açılır. Haftada 10 saat: 4 + 3 + 3.</p>
     <div class="scroll"><table class="grid" style="min-width:720px"><thead><tr>${ds.map(d => `<th><small>${P.slots.find(x=>x.id===d.slot).size} ders</small><strong>${esc(C().days[d.slot])}</strong></th>`).join('')}</tr></thead>
     <tbody><tr>${ds.map(d => `<td>${d.lessons.map(n => { const l = L(n); return `<div style="border-bottom:1px solid var(--soft);padding:6px 0 10px">
-      <button class="nav" data-open="${n}" style="padding:0;min-height:0;font-weight:700">Ders ${n} · ${esc(l.title)} ${done[n]?'<span class="ok">✓</span>':''}</button>
+      <button class="nav ttl" data-open="${n}">Ders ${n} · ${en(l.title)} ${done[n]?'<span class="ok">✓</span>':''}</button>
       <div style="margin:3px 0">${l.skills.map(chip).join(' ')}</div>
-      <div class="crumb">I can ${esc(l.ican)}</div><div style="font-size:12px;font-weight:600;margin:3px 0">${esc(codes(l))}</div><div>${links(l)}</div></div>`; }).join('')}</td>`).join('')}</tr></tbody></table></div>`;
+      <div class="crumb" lang="en">I can ${esc(l.ican)}</div><div style="font-size:12px;font-weight:600;margin:3px 0">${esc(codes(l))}</div><div>${links(l)}</div></div>`; }).join('')}</td>`).join('')}</tr></tbody></table></div>`;
   },
   plans() {
     const ds = P.days.filter(d => d.week === weekNo);
@@ -108,10 +113,10 @@ const views = {
     const row = (name, f) => `<tr><td class="name">${name}</td>${ls.map(l => `<td>${f(l)}</td>`).join('')}</tr>`;
     return head('‹ Ünite Takvimi · ' + C().name + ' · ' + lab(day), 'Ders <em>Planları</em>', P.quotes[1][0], P.quotes[1][1]) + clsBar() + weekBar() +
     `<div class="bar seg">${ds.map(d => `<button data-day="${d.id}" aria-pressed="${d.id===dayId}">${esc(C().days[d.slot])}</button>`).join('')}</div>
-    <div class="scroll"><table class="grid" style="min-width:${ls.length*190+130}px"><thead><tr><th style="background:var(--lav)"><strong>Tema ${P.no}</strong><small>${esc(P.name)}</small></th>${ls.map(l => `<th><small>${l.skills.map(s=>(P.skills.find(k=>k.id===s)||{}).name).join(' · ')}</small><strong>Ders ${l.n}</strong></th>`).join('')}</tr></thead><tbody>
-    ${row('I can', l => 'I can ' + esc(l.ican))}
+    <div class="scroll"><table class="grid" style="min-width:${ls.length*190+130}px"><thead><tr><th class="tema"><strong>Tema ${P.no}</strong><small lang="en">${esc(P.name)}</small></th>${ls.map(l => `<th><small>${l.skills.map(s=>(P.skills.find(k=>k.id===s)||{}).name).join(' · ')}</small><strong>Ders ${l.n}</strong></th>`).join('')}</tr></thead><tbody>
+    ${row('I can', l => en('I can ' + l.ican))}
     ${row('Kazanım', l => `<b>${esc(codes(l))}</b>`)}
-    ${row('Ders', l => `<button class="nav" data-open="${l.n}" style="padding:0;min-height:0">${esc(l.title)}</button>`)}
+    ${row('Ders', l => `<button class="nav ttl" data-open="${l.n}">${en(l.title)}</button>`)}
     ${row('Adımlar', l => `<ol>${l.steps.map(s => `<li>${esc(s[1].split(':')[0])}, ${s[0]} dk</li>`).join('')}</ol>`)}
     ${row('Fotokopi ve materyal', l => esc(l.gather))}
     ${row('Bağlantılar', l => links(l))}
@@ -123,10 +128,10 @@ const views = {
     const mode = store.get('cal', 'cal');
     const seg = `<div class="bar seg"><button data-cal="cal" aria-pressed="${mode==='cal'}">Takvim</button><button data-cal="agenda" aria-pressed="${mode==='agenda'}">Ajanda</button></div>`;
     const cell = (w, wd) => P.classes.map(c => { const k = Object.keys(c.days).find(k => c.days[k] === wd); if (!k) return ''; const d = P.days.find(x => x.week === w && x.slot === k); if (!d) return ''; const dn = allDone[c.id] || {};
-      return `<div class="crumb" style="margin-top:6px;font-weight:700">${c.name}</div>` + d.lessons.map(n => `<button class="ev" data-open="${n}" data-c="${c.id}" style="border-left-color:${skillColor(L(n).skills[0])};background:${skillColor(L(n).skills[0])}">Ders ${n} · ${esc(L(n).title)} ${dn[n]?'✓':''}</button>`).join(''); }).join('');
+      return `<div class="crumb" style="margin-top:6px;font-weight:700">${c.name}</div>` + d.lessons.map(n => `<button class="ev" data-open="${n}" data-c="${c.id}" style="border-left-color:${skillColor(L(n).skills[0])};background:${skillColor(L(n).skills[0])}">Ders ${n} · ${en(L(n).title)} ${dn[n]?'✓':''}</button>`).join(''); }).join('');
     const body = mode === 'cal'
-      ? Array.from({ length: weeks() }, (_, i) => i + 1).map(w => `<h4 style="margin:14px 0 6px">${w}. Hafta</h4><div class="scroll"><div class="cal" style="min-width:760px">${WD.map(wd => `<div><h4>${wd}</h4>${cell(w, wd) || '<span class="crumb">Ders yok</span>'}</div>`).join('')}</div></div>`).join('')
-      : `<div class="card">${P.days.map(d => `<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--soft)"><b class="hand" style="font-size:22px">${esc(lab(d))}</b><div>${d.lessons.map(n => `<div><button class="nav" data-open="${n}" style="padding:0;min-height:0">Ders ${n} · ${esc(L(n).title)}</button> <span class="crumb">${esc(L(n).target)}</span></div>`).join('')}</div></div>`).join('')}</div>`;
+      ? Array.from({ length: weeks() }, (_, i) => i + 1).map(w => `<h2 class="alt" style="margin:18px 0 6px">${w}. Hafta</h2><div class="scroll"><div class="cal" style="min-width:760px">${WD.map(wd => `<div><h3>${wd}</h3>${cell(w, wd) || '<span class="crumb">Ders yok</span>'}</div>`).join('')}</div></div>`).join('')
+      : `<div class="card">${P.days.map(d => `<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--soft)"><b class="hand" style="font-size:22px">${esc(lab(d))}</b><div>${d.lessons.map(n => `<div><button class="nav ttl" data-open="${n}">Ders ${n} · ${en(L(n).title)}</button> <span class="crumb">${esc(L(n).target)}</span></div>`).join('')}</div></div>`).join('')}</div>`;
     const tot = Object.keys(done).filter(k => done[k]).length;
     return head('Ünite görünümü', `Tema ${P.no} <em>Takvimi</em>`, P.quotes[2][0], P.quotes[2][1]) +
       `<p>${esc(P.unit.title)} · ${esc(P.unit.book)} · ${P.lessons.length} ders × 35 dk · ${P.classes.map(c=>`${c.name}: <b>${Object.values(allDone[c.id]||{}).filter(Boolean).length}/${P.lessons.length}</b>`).join(' · ')} ders işlendi</p>` + (mode==='agenda'?clsBar():'') + seg + body;
@@ -135,14 +140,14 @@ const views = {
     return head('Notlar ve yapılacaklar', 'Sınıf <em>Defteri</em>', P.quotes[5][0], P.quotes[5][1]) + clsBar() +
     `<p class="crumb">Her dersin konusu ve yıllık plandaki kazanım kodları. Defterinize yazmak için çıktısını alabilirsiniz.</p>
     <table class="grid stack"><thead><tr><th>Ders</th><th>Gün</th><th>Konu</th><th>Kazanım kodları</th></tr></thead><tbody>
-    ${P.lessons.map(l => `<tr><td><b>${l.n}</b> ${done[l.n]?'<span class="ok">✓</span>':''}</td><td>${esc(lab(dayOf(l.n)))}</td><td>${esc(l.title)}</td><td><b>${esc(codes(l))}</b></td></tr>`).join('')}
+    ${P.lessons.map(l => `<tr><td><b>${l.n}</b> ${done[l.n]?'<span class="ok">✓</span>':''}</td><td>${esc(lab(dayOf(l.n)))}</td><td lang="en">${esc(l.title)}</td><td><b>${esc(codes(l))}</b></td></tr>`).join('')}
     </tbody></table>
     `;
   },
   copies() {
     const c = store.get('copies', {});
     return head('Notlar ve yapılacaklar', 'Fotokopi ve <em>Hazırlık</em>', P.quotes[3][0], P.quotes[3][1]) +
-    `<div class="card todo">${P.lessons.filter(l => l.copies || l.prep).map(l => `<label><input type="checkbox" data-copy="${l.n}" ${c[l.n]?'checked':''}><span><b>Ders ${l.n}</b> · ${esc(l.copies || '')}${l.prep ? ` <span class="crumb">· ${esc(l.prep)}</span>` : ''}</span></label>`).join('')}</div><h3 style="margin:22px 0 8px">Yedek materyaller</h3><div class="card">${P.extras.map(x=>`<p style="margin:6px 0"><b>${esc(x.t)}</b> · ${esc(x.note)} ${x.path ? lk('Aç', x.path) : ''}</p>`).join('')}</div>`;
+    `<div class="card todo">${P.lessons.filter(l => l.copies || l.prep).map(l => `<label><input type="checkbox" data-copy="${l.n}" ${c[l.n]?'checked':''}><span><b>Ders ${l.n}</b> · ${esc(l.copies || '')}${l.prep ? ` <span class="crumb">· ${esc(l.prep)}</span>` : ''}</span></label>`).join('')}</div><h2 class="alt" style="margin:22px 0 8px">Yedek materyaller</h2><div class="card">${P.extras.map(x=>`<p style="margin:6px 0"><b>${esc(x.t)}</b> · ${esc(x.note)} ${x.path ? lk('Aç', x.path) : ''}</p>`).join('')}</div>`;
   },
   notes() {
     return head('Notlar ve yapılacaklar', '<em>Notlar</em>', P.quotes[4][0], P.quotes[4][1]) +
@@ -150,10 +155,10 @@ const views = {
   },
   outcomes() {
     return head('Plan kontrolü', 'Kazanımlar ve <em>Kontrol</em>', P.quotes[5][0], P.quotes[5][1]) +
-    `<div class="card"><h3 style="margin-top:0">Kazanımların dağılımı</h3><div class="scroll"><table class="grid"><thead><tr><th>Kazanım</th><th>Dersler</th></tr></thead><tbody>
+    `<div class="card"><h2 class="alt">Kazanımların dağılımı</h2><div class="scroll"><table class="grid"><thead><tr><th>Kazanım</th><th>Dersler</th></tr></thead><tbody>
     ${P.outcomes.map(o => `<tr><td><b>${esc(o.code)}</b> ${esc(o.text)}</td><td>${P.lessons.filter(l=>l.outcomes.includes(o.code)).map(l=>`<button class="lk" data-open="${l.n}">${l.n}</button>`).join('')}</td></tr>`).join('')}
     </tbody></table></div></div>
-    <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Teslim öncesi kontrol</h3>${P.checks.map(c => `<p><span class="ok">✓</span> <b>${esc(c[0])}</b>: ${esc(c[1])}</p>`).join('')}</div>`;
+    <div class="card" style="margin-top:16px"><h2 class="alt">Teslim öncesi kontrol</h2>${P.checks.map(c => `<p><span class="ok">✓</span> <b>${esc(c[0])}</b>: ${esc(c[1])}</p>`).join('')}</div>`;
   }
 };
 
@@ -178,7 +183,7 @@ function printView(btn) {
   const doc = `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${esc(c.title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>${css}
-:root{color-scheme:light}body{background:#fff;padding:16px;font-size:13px}button,input[type=checkbox],label:has(.done){display:none!important}.lk{border:0;padding:0 8px 0 0}
+:root{color-scheme:light}body{background:#fff;padding:16px;font-size:13px}button,input[type=checkbox],label:has(.done){display:none!important}.lk{display:inline;border:0;padding:0 8px 0 0}
 .detail{border:1.5px solid #222;background:#fff;break-inside:avoid;margin:0 0 14px;padding:12px 14px}.ican{font-size:19px}.steps li{margin:1px 0}
 h1{font-size:34px}table.grid{font-size:12px}.cal{grid-template-columns:repeat(5,1fr)!important}.cal>div{min-height:0}.scroll{overflow:visible}.scroll>*{min-width:0!important}
 @page{size:A4;margin:12mm}@media print{body{padding:0}}</style></head>
@@ -191,7 +196,34 @@ h1{font-size:34px}table.grid{font-size:12px}.cal{grid-template-columns:repeat(5,
   st.textContent = 'Hazırlanıyor…';
   f.onload = async () => { try { await Promise.race([f.contentDocument.fonts.ready, new Promise(r => setTimeout(r, 2500))]); } catch {} st.textContent = ''; f.contentWindow.focus(); f.contentWindow.print(); };
   f.srcdoc = doc; document.body.append(f);
-}function render() {
+}
+
+// Yeni sayfaya geçince başına gidilir; geri tuşunda kalınan yere dönülür
+const yer = {};
+let ileri = false;
+function git(h) {
+  const eski = location.hash.slice(1);
+  yer[eski] = scrollY;
+  if (eski === h) { render(); basa(); } else { ileri = true; location.hash = h; }
+}
+function basa() {
+  const d = $('#view .detail');
+  if (d && (current === 'lesson' || current.startsWith('skill-'))) {
+    const y = d.getBoundingClientRect().top;
+    if (y < 0 || y > innerHeight / 2) d.scrollIntoView();
+  } else scrollTo(0, 0);
+  const b = d ? d.querySelector('h2') : $('#view h1');
+  b.tabIndex = -1; b.focus({ preventScroll: true });
+}
+function menu(ac) {
+  $('#side').classList.toggle('open', ac);
+  $('#menu').setAttribute('aria-expanded', ac);
+  $('#menu').textContent = ac ? 'Menüyü kapat' : 'Menü';
+}
+
+function render() {
+  // Sayfa yeniden çizilince klavye odağı aynı düğmede kalsın
+  const o = document.activeElement, oz = $('#view').contains(o) && Object.entries(o.dataset)[0];
   let h = location.hash.slice(1);
   if (/^ders-\d+$/.test(h)) { current = 'lesson'; sel = +h.slice(5); if (!dayOf(sel)) sel = 1; }
   else if (/^skill-\w+$/.test(h)) { current = h; }
@@ -207,23 +239,24 @@ h1{font-size:34px}table.grid{font-size:12px}.cal{grid-template-columns:repeat(5,
   $('#view').innerHTML = pb + html + pb;
   document.querySelectorAll('aside .nav').forEach(b => b.setAttribute('aria-current', b.dataset.v === current || (current==='lesson' && b.dataset.v==='plans')));
   store.set('week', weekNo); store.set('day', dayId);
+  if (oz) $('#view').querySelector(`[data-${oz[0]}="${CSS.escape(oz[1])}"]`)?.focus({ preventScroll: true });
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-open]'); if (!t) return;
   if (t.dataset.tema) setTema(+t.dataset.tema);
-  else if (t.dataset.v) { location.hash = t.dataset.v; $('#side').classList.remove('open'); }
+  else if (t.dataset.v) { menu(false); git(t.dataset.v); }
   else if (t.dataset.cls) { cls = t.dataset.cls; done = allDone[cls] || (allDone[cls] = {}); store.set('cls', cls); render(); }
   else if (t.dataset.open) {
     if (t.dataset.c && t.dataset.c !== cls) { cls = t.dataset.c; done = allDone[cls] || (allDone[cls] = {}); store.set('cls', cls); }
-    if (current.startsWith('skill-')) { const s = current.slice(6); store.set('sel-' + s, +t.dataset.open); render(); }
-    else location.hash = 'ders-' + t.dataset.open;
+    if (current.startsWith('skill-')) { const s = current.slice(6); store.set('sel-' + s, +t.dataset.open); render(); basa(); }
+    else git('ders-' + t.dataset.open);
   }
   else if (t.dataset.wk) { weekNo = Math.min(weeks(), Math.max(1, weekNo + +t.dataset.wk)); dayId = P.days.find(d=>d.week===weekNo).id; render(); }
   else if (t.dataset.day) { dayId = t.dataset.day; render(); }
   else if (t.dataset.cal) { store.set('cal', t.dataset.cal); render(); }
-  else if (t.dataset.go) location.hash = t.dataset.go;
+  else if (t.dataset.go) git(t.dataset.go);
   else if (t.dataset.print) printView(t);
-  else if (t.id === 'menu') $('#side').classList.toggle('open');
+  else if (t.id === 'menu') menu(!$('#side').classList.contains('open'));
 });
 document.addEventListener('change', e => {
   const t = e.target;
@@ -232,7 +265,11 @@ document.addEventListener('change', e => {
   if (t.dataset.copy) { const c = store.get('copies', {}); c[t.dataset.copy] = t.checked; store.set('copies', c); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'notes') store.set('notes', e.target.value); });
-addEventListener('hashchange', render);
+addEventListener('hashchange', () => {
+  render();
+  if (ileri) { ileri = false; basa(); } else scrollTo(0, yer[location.hash.slice(1)] || 0);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#side').classList.contains('open')) { menu(false); $('#menu').focus(); } });
 chrome();
 render();
 }
