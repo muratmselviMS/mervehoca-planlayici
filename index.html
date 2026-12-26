@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders Planlayıcı</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f8,#16141a);--paper:light-dark(#ffffff,#211f27);--ink:light-dark(#1d1b22,#ece9f2);--mute:light-dark(#6b6676,#a7a1b3);--line:light-dark(#2a2730,#cfc9da);--soft:light-dark(#e6e2ec,#3a3644);--side:light-dark(#f1eef5,#1b1920);--pink:light-dark(#fbd3e0,#5a2c3c);--lav:light-dark(#ddd3f5,#3e3360);--mint:light-dark(#d3efe2,#25483a);--sun:light-dark(#fbeab8,#544418);--sky:light-dark(#d4e6fb,#22405e);--peach:light-dark(#fddcc6,#5a3622);--hl:light-dark(#f7b6cb,#8a3a56)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hand{font-family:Caveat,cursive;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:3px;padding:6px 12px;min-height:36px;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:230px minmax(0,1fr) 34px;min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--soft);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+aside b{font-size:17px;display:block;line-height:1.15}
+aside small{color:var(--mute);font-size:12px}
+.grp{margin:18px 0 6px;font-size:12px;color:var(--mute)}
+.nav{display:block;width:100%;text-align:left;border:1.5px solid transparent;background:none;padding:5px 8px;min-height:34px;font-size:14px}
+.nav[aria-current=true]{border-color:var(--line);background:var(--paper)}
+.chip{display:inline-block;padding:0 6px;border-radius:2px;font-size:13px}
+main{padding:22px clamp(14px,3vw,34px) 60px;max-width:1240px}
+.tabs{display:flex;flex-direction:column;gap:6px;padding:16px 0}
+.tabs button{writing-mode:vertical-rl;font-size:11px;padding:8px 4px;min-height:0;border-radius:0 4px 4px 0;border:1px solid var(--soft);border-left:0}.tabs button[aria-pressed=true]{font-weight:700;border-color:var(--line)}
+#tema{width:100%;font:inherit;font-size:14px;color:inherit;background:var(--paper);border:1.5px solid var(--line);padding:6px;min-height:36px}
+.menu{display:none}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;display:none}aside.open{display:block}.tabs{display:none}.menu{display:inline-block;margin-bottom:12px}}
+</style>
+<div class="app">
+<aside id="side">
+  <b>Öğretmen Planlayıcım</b><small>5. sınıf İngilizce · 2026–2027</small>
+  <label class="grp" for="tema" style="display:block">Tema</label><select id="tema"></select>
+  <div class="grp">Plan</div>
+  <button class="nav" data-v="week">Bu Hafta</button>
+  <button class="nav" data-v="plans">Ders Planları</button>
+  <button class="nav" data-v="unit">Ünite Takvimi</button>
+  <div class="grp" id="skillhead"></div>
+  <div id="skills"></div>
+  <div class="grp">Notlar ve yapılacaklar</div>
+  <button class="nav" data-v="defter">Sınıf Defteri</button>
+  <button class="nav" data-v="copies">Fotokopi ve Hazırlık</button>
+  <button class="nav" data-v="notes">Notlar</button>
+  <button class="nav" data-v="outcomes">Kazanımlar ve Kontrol</button>
+</aside>
+<main>
+  <button class="menu" id="menu">☰ Menü</button>
+  <div id="view"><p style="color:var(--mute)">Plan yükleniyor…</p></div>
+</main>
+<div class="tabs" id="tabs" role="group" aria-label="Temalar"></div>
+</div>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start}
+.crumb{font-size:12px;color:var(--mute)}
+h1{font-size:clamp(36px,5vw,52px)}
+h1 em{font-style:normal;font-family:Inter,sans-serif;font-weight:800;font-size:.8em;letter-spacing:-.02em}
+.quote{font-family:Caveat,cursive;font-size:20px;color:var(--mute);margin:2px 0 0}
+.who{font-size:12px;color:var(--mute);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.bar b{font-size:16px}
+.seg button{border-radius:0;margin-right:-1.5px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.card{background:var(--paper);border:1.5px solid var(--line);padding:16px}
+table.grid{border-collapse:collapse;width:100%;background:var(--paper);font-size:13px}
+.grid th,.grid td{border:1.5px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+.grid thead th{font-weight:400}
+.grid thead th small{display:block;font-size:11px;color:var(--mute)}
+.grid thead th strong{font-size:16px}
+.grid td.name{font-weight:700;width:120px}
+.grid ol{margin:0;padding-left:16px}
+.lk{display:inline-block;border:1px solid var(--line);padding:1px 6px;margin:2px 2px 0 0;font-size:12px;background:var(--paper);text-decoration:none;color:inherit}
+.days{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:16px;align-items:start}
+.list{border:1.5px solid var(--line);background:var(--paper)}
+.list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--soft);border-radius:0;padding:9px 10px;background:none}
+.list button[aria-current=true]{background:var(--hl)}
+.list small{display:block;color:var(--mute);font-size:12px}
+.detail{border:2px solid var(--hl);background:light-dark(#fff4f8,#2a1d24);padding:16px 18px}
+.detail h3{margin:0 0 2px;font-size:17px}
+.ican{font-family:Caveat,cursive;font-size:21px;margin:2px 0 10px}
+.steps{margin:0 0 10px;padding-left:20px}
+.steps li{margin:3px 0}
+.steps .m{color:var(--mute);font-size:12px;white-space:nowrap}
+.kv{margin:6px 0}
+.kv b{display:inline-block;min-width:92px}
+.done{accent-color:var(--ink);width:18px;height:18px;vertical-align:middle}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1.5px solid var(--line);background:var(--paper)}
+.cal>div{border:1px solid var(--soft);padding:8px;min-height:150px}
+.cal h4{margin:0 0 6px;font-size:13px}
+.cal .ev{display:block;width:100%;text-align:left;font-size:12px;border:1px solid var(--line);border-left:4px solid var(--line);margin:4px 0;padding:3px 6px;min-height:0;background:var(--sun)}
+.notes textarea{width:100%;min-height:260px;font:16px/1.5 Inter,sans-serif;padding:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--soft)}
+.todo input{width:20px;height:20px;flex:none;margin-top:2px}
+.printbar{justify-content:flex-end;margin:0 0 6px}
+.pill{font-size:11px;border:1px solid var(--line);padding:0 5px;margin-left:6px}
+.ok{color:light-dark(#1f7a4f,#7fd6a8);font-weight:700}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1.5px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.5em;color:var(--mute)}}
+@media(max-width:700px){.days{grid-template-columns:minmax(0,1fr)}.days .detail{order:-1}.days .list{max-height:260px;overflow:auto}}
+</style>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="ortak.js"></script>
+<script src="tema-05.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
