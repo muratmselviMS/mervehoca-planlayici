@@ -24,7 +24,14 @@ const skillColor = s => (P.skills.find(k => k.id === s) || {}).color || 'var(--s
 const chip = s => `<span class="chip" style="background:${skillColor(s)}">${esc((P.skills.find(k=>k.id===s)||{}).name||s)}</span>`;
 const codes = l => l.outcomes.join(', ');
 const defter = l => `Ders ${l.n} · ${l.title} · Kazanım: ${codes(l)}`;
-const links = l => (l.links || []).map(x => `<span class="lk" title="${esc(x.path||'')}">${esc(x.t)} ↗</span>`).join('');
+// Materyaller sitedeki "materyal" klasöründe, Türkçe harfsiz ve boşluksuz adlarla durur
+const TR = { 'ç':'c','Ç':'C','ğ':'g','Ğ':'G','ı':'i','İ':'I','ö':'o','Ö':'O','ş':'s','Ş':'S','ü':'u','Ü':'U' };
+const dosya = p => 'materyal/' + p.split('/').pop().replace(/[çÇğĞıİöÖşŞüÜ]/g, c => TR[c]).replace(/[^A-Za-z0-9._-]+/g, '_');
+const tur = p => /\.pdf$/i.test(p) ? 'PDF' : /\.pptx?$/i.test(p) ? 'sunu, iner' : /\.(jpe?g|png)$/i.test(p) ? 'resim' : /\.mp4$/i.test(p) ? 'video' : /\.mp3$/i.test(p) ? 'ses' : 'dosya';
+// Üstünde okul adı yazan kâğıtlar siteye konmadı, yalnız adı görünür
+const SITEDE_YOK = /Exam_Practice/;
+const lk = (t, p) => p && SITEDE_YOK.test(p) ? `<span class="lk" title="${esc(p)}">${esc(t)} <small>(bilgisayarda)</small></span>` : p ? `<a class="lk" href="${esc(dosya(p))}" target="_blank" rel="noopener" title="${esc(p)}">${esc(t)} <small>(${tur(p)})</small></a>` : `<span class="lk">${esc(t)}</span>`;
+const links = l => (l.links || []).map(x => lk(x.t, x.path)).join('');
 let weekNo = store.get('week', 1);
 let dayId = store.get('day', P.days[0].id);
 
@@ -110,7 +117,7 @@ const views = {
     ${row('Bağlantılar', l => links(l))}
     ${row('Değerlendirme', l => esc(l.graded || ''))}
     </tbody></table></div>
-    <p class="crumb" style="margin-top:10px">Materyal adları bilgisayarınızdaki “Robotçuğum” klasöründeki dosyaları gösterir; üzerine gelince dosya yolu görünür.</p>`;
+    <p class="crumb" style="margin-top:10px">Materyal adına dokununca dosya açılır: PDF'ler yeni sekmede görünür, sunular bilgisayara iner.</p>`;
   },
   unit() {
     const mode = store.get('cal', 'cal');
@@ -135,7 +142,7 @@ const views = {
   copies() {
     const c = store.get('copies', {});
     return head('Notlar ve yapılacaklar', 'Fotokopi ve <em>Hazırlık</em>', P.quotes[3][0], P.quotes[3][1]) +
-    `<div class="card todo">${P.lessons.filter(l => l.copies || l.prep).map(l => `<label><input type="checkbox" data-copy="${l.n}" ${c[l.n]?'checked':''}><span><b>Ders ${l.n}</b> · ${esc(l.copies || '')}${l.prep ? ` <span class="crumb">· ${esc(l.prep)}</span>` : ''}</span></label>`).join('')}</div><h3 style="margin:22px 0 8px">Yedek materyaller</h3><div class="card">${P.extras.map(x=>`<p style="margin:6px 0"><b>${esc(x.t)}</b> · ${esc(x.note)} ${x.path?`<span class="lk" title="${esc(x.path)}">dosya ↗</span>`:''}</p>`).join('')}</div>`;
+    `<div class="card todo">${P.lessons.filter(l => l.copies || l.prep).map(l => `<label><input type="checkbox" data-copy="${l.n}" ${c[l.n]?'checked':''}><span><b>Ders ${l.n}</b> · ${esc(l.copies || '')}${l.prep ? ` <span class="crumb">· ${esc(l.prep)}</span>` : ''}</span></label>`).join('')}</div><h3 style="margin:22px 0 8px">Yedek materyaller</h3><div class="card">${P.extras.map(x=>`<p style="margin:6px 0"><b>${esc(x.t)}</b> · ${esc(x.note)} ${x.path ? lk('Aç', x.path) : ''}</p>`).join('')}</div>`;
   },
   notes() {
     return head('Notlar ve yapılacaklar', '<em>Notlar</em>', P.quotes[4][0], P.quotes[4][1]) +
@@ -186,7 +193,7 @@ h1{font-size:34px}table.grid{font-size:12px}.cal{grid-template-columns:repeat(5,
   f.srcdoc = doc; document.body.append(f);
 }function render() {
   let h = location.hash.slice(1);
-  if (/^ders-\d+$/.test(h)) { current = 'lesson'; sel = +h.slice(5); }
+  if (/^ders-\d+$/.test(h)) { current = 'lesson'; sel = +h.slice(5); if (!dayOf(sel)) sel = 1; }
   else if (/^skill-\w+$/.test(h)) { current = h; }
   else current = views[h] ? h : 'week';
   let html;

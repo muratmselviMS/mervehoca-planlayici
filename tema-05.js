@@ -51,7 +51,7 @@ lessons: [
     [10, "Sunum: Theme 5 Vocabulary Flashcards sunusunu gösterin. Her kartta önce resim, sonra kelime; koro ve tek tek tekrar."],
     [8, "Dinleme: s. 82 Ex. 1a, T5.1'i dinletin, öğrenciler resimleri gösterip tekrar eder. İkinci dinleyişte numara söyleyince sınıf yeri söyler."],
     [8, "Oyun: “Kaybolan kart”. Tahtaya 8 kart dizin, öğrenciler gözünü kapar, bir kartı alın; “What's missing?” Sonra kartın yerini “next to the …” diye söyleyen öğrenciye 1 puan (sonraki dersin edatlarına hazırlık)."],
-    [4, "Kapanış: Her öğrenci okulumuza en yakın bir yeri İngilizce söyler: “The bakery is within walking distance.”"]
+    [4, "Kapanış: Herkes okulumuza yakın bir yeri eşine İngilizce söyler: “The bakery is within walking distance.” Sonra dört öğrenci cümlesini sınıfa söyler."]
   ],
   gather: "Flashcards sunusu, T5.1 ses kaydı, tahtaya asılacak 8 kelime kartı (sunudan basılabilir)",
   links: [{ t: "Theme 5 Vocabulary Flashcards", path: "Robotçuğum/Theme 5 Vocabulary Flashcards.pptx" }],
@@ -101,7 +101,7 @@ lessons: [
   hw: "Odanın planını çiz, 4 eşyanın yerini edatla yaz."
 },
 { n: 4, title: "Draw my street", skills: ["R", "G", "W"],
-  ican: "read about a street and draw it.",
+  ican: "describe a street and draw it.",
   outcomes: ["ENG.5.5.R3", "ENG.5.5.G1", "ENG.5.5.W2"],
   target: "Edatlar + yerler · There is / There are (tekrar)",
   book: "s. 85 Ex. 7, 8",
@@ -109,14 +109,14 @@ lessons: [
     [4, "Isınma: Ödevdeki oda planlarından üçünü dinleyin."],
     [9, "Okuma: s. 85 Ex. 7 haritasında doğru/yanlış. İkililer karar verir, yanlışları düzeltir."],
     [6, "Dilbilgisi: Ex. 8 edat boşlukları; “on the corner of” kalıbını vurgulayın."],
-    [14, "Oku ve çiz: Draw My Street kâğıdı. Öğrenci metni okuyup sokağı çizer, yerleri etiketler. Bitiren eşiyle çizimlerini karşılaştırır."],
+    [14, "Anlat ve çiz: Draw My Street, ikili çalışma. A öğrencisi dolu sokağı (Street 1–4) göstermeden anlatır: “The bakery is next to the castle.” B boş sokağa kutu çizip içine yerin adını yazar ve sorar: “Where is the cat?” “Can you repeat that, please?” 7. dakikada roller değişir, B yeni bir dolu sokak (Street 5–8) alır. Her turun sonunda iki resmi karşılaştırırlar."],
     [2, "Kapanış: Bir öğrenci çizimini gösterip bir cümle söyler."]
   ],
   gather: "Ders kitabı, Draw My Street fotokopisi, kurşun ve boya kalemi",
-  copies: "Draw My Street: öğrenci başına 1",
+  copies: "Draw My Street (A4 yatay): boş sokak (s. 1) öğrenci başına 1; Street 1–4 (s. 2–5) ve Street 5–8 (s. 6–9) her birinden 4 kopya. Yan yana ikililere farklı sokak verin",
   links: [{ t: "Theme5_M9_Draw_My_Street", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M9_Draw_My_Street.pdf" }, { t: "M9 Öğretmen anahtarı", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M9_Ogretmen_Anahtari.pdf" }],
   graded: "Çizim kontrolü (anahtarla)",
-  diff: "Zorlanan öğrenci çizimde yalnız binaları kutu olarak çizer; hızlı bitiren çizimine 2 yer ekleyip yerlerini yazar.",
+  diff: "Zorlanan ikili iki turda da Street 1–4'ü kullanır (4 bina, adları yazılı) ve önce yalnız binaları anlatır; hızlı ikili Street 5–8'i kullanır (5 bina, 6 nesne, adlar yazılı değil).",
   check: "Draw My Street'te yerlerin çoğunun doğru yerde olması (anahtar sayfasıyla karşılaştırın).",
   hw: "Ex. 8'i bitirmeyenler tamamlar."
 },
@@ -138,7 +138,7 @@ lessons: [
   graded: "",
   diff: "Zorlanan öğrenci canlandırmada yalnız “Let's hop on!” der; hızlı bitiren durakları edatla anlatır: “The museum is next to the park.”",
   check: "Quiz'de 10 sorudan 7'si.",
-  hw: "Okula nasıl geliyorsun? Ailende ya da arkadaşlarında kim neyle işe/okula gidiyor? 3 cümle (tercihe bağlı: hayali kişilerle)."
+  hw: "Üç hayalî kişi çiz ve okula ya da şehir merkezine neyle gittiklerini yaz: “Ece goes to school by bus. Can goes to school on foot.” 3 cümle."
 },
 { n: 6, title: "Where were you yesterday?", skills: ["G", "W"],
   ican: "say where people were in the past.",
@@ -150,7 +150,7 @@ lessons: [
     [8, "Sunum: s. 87 kutusu. I/he/she/it → was, we/you/they → were; olumsuz ve soru; zaman ifadeleri. Kısa cevapları koro tekrar."],
     [7, "Dilbilgisi: Ex. 12 bireysel, eşle kontrol."],
     [8, "Yazma: Ex. 13 resimlere bakıp “Mike and Sally were at the library.” cümleleri."],
-    [6, "Zincir: “Where were you yesterday at five o'clock?” Her öğrenci cevaplar ve sonrakine sorar (hayali yer olabilir)."],
+    [6, "Zincir: “Where were you yesterday at five o'clock?” Dört sıra aynı anda, sekizer kişilik zincirler kurar; her öğrenci cevaplar ve sonrakine sorar (hayalî yer olabilir)."],
     [2, "Kapanış: Tahtadaki was/were tablosunu sınıf okur."]
   ],
   gather: "Ders kitabı",
@@ -163,16 +163,16 @@ lessons: [
 { n: 7, title: "Was it fun?", skills: ["S", "G"],
   ican: "ask and answer questions with was and were.",
   outcomes: ["ENG.5.5.S2", "ENG.5.5.S3", "ENG.5.5.G1"],
-  target: "Was Kate at home yesterday? – No, she wasn't. She was at hospital. · yesterday, in, last, ago",
+  target: "Was Kate at home yesterday? – No, she wasn't. She was at the hospital. · yesterday, in, last, ago",
   book: "s. 88 Ex. 14, 15, 16",
   steps: [
     [4, "Isınma: Ödev Ex. 14'ü iki öğrenciye canlandırarak okutun, sınıf kontrol eder."],
     [10, "Konuşma: Ex. 15 ipuçlarıyla ikili soru-cevap; örneği iki kez model olun."],
     [6, "Dilbilgisi: Ex. 16 yesterday / in / last / ago."],
-    [12, "Bilgi boşluğu: “Where were they?” Öğrenci A'nın kâğıdında 4 kişinin dünkü yeri yazılı, B'ninkinde başka 4 kişinin. Soru sorarak tabloyu tamamlarlar (tahtaya hızlıca çizilen tabloyla da yapılabilir)."],
+    [12, "Bilgi boşluğu: “Where were they?” Tahtaya 8 ad yazın: Ali, Ece, Can, Elif, Mert, Zeynep, Tom, Kate. A öğrencisi ilk dört, B son dört kişi için defterine gizlice birer yer yazar (museum, cinema, library, hotel …). Kâğıdı göstermeden sorarlar: “Was Kate at the museum yesterday?” “No, she wasn't. She was at the cinema.” Üç yanlış tahminden sonra “Where was Kate?” diye sorup öteki dört kişinin yerini de yazarlar."],
     [3, "Kapanış: Gönüllü iki ikili diyalog sunar."]
   ],
-  gather: "Ders kitabı; isteğe bağlı A/B bilgi kartları (tahtaya da yazılabilir)",
+  gather: "Ders kitabı, defter (bilgi boşluğu için kart gerekmez)",
   links: [],
   graded: "Konuşma gözlemi: 5 öğrenci (kontrol listesi)",
   diff: "Zorlanan öğrenci yalnız Yes/No cevap verir; hızlı bitiren cevaba bir cümle ekler: “It was crowded.”",
@@ -208,8 +208,8 @@ lessons: [
   steps: [
     [3, "Isınma: “Yesterday I walked to school. I watched TV.” Fiil sonundaki -ed'i vurgulayın."],
     [7, "Sunum: s. 90 kutusu, 4 yazım kuralı. Not: kitap “travel – travelled”ı tek heceli fiiller arasında verir; travel iki hecelidir, İngiliz İngilizcesinde l ikilenir."],
-    [7, "Dilbilgisi: Ex. 20 sütunlara ayırma, sonra Ex. 19 Paris metni (ikililer)."],
-    [16, "Telaffuz: Sounds c and d kâğıdı. 1 ve 2. bölüm: öğretmen okur, sınıf tekrar eder, ikililer sözcükleri gruplar (9 dk). 3. bölüm yol bulmaca bireysel (5 dk). 4. bölüm ikili okuma (2 dk)."],
+    [5, "Dilbilgisi: Ex. 20, 10 fiili sütunlara ayırma; eşle kontrol. Ex. 19 (Paris metni) ödeve kalır."],
+    [18, "Telaffuz: Sounds c and d kâğıdı. Sözcükleri siz okuyun, sınıf tekrar etsin (4 dk). 1 ve 2. bölüm: ikililer sözcükleri tabloya yazar (9 dk). 3. bölüm yol bulmaca bireysel (5 dk). 4. bölümdeki cümleler evde sesli okunur."],
     [2, "Kapanış: “Cinema, coach, church, castle” sözcüklerini sınıf okur; castle'da t'nin de okunmadığını hatırlatın."]
   ],
   gather: "Ders kitabı, Sounds c and d fotokopisi",
@@ -218,7 +218,7 @@ lessons: [
   graded: "",
   diff: "Zorlanan öğrenciye kuralların renkli kopyası; hızlı bitiren 5. bölümü (ödev kısmı) sınıfta başlatır.",
   check: "Ex. 20: 10 fiilin 8'i doğru sütunda ve doğru yazımla.",
-  hw: "Sounds c and d 5. bölüm."
+  hw: "s. 90 Ex. 19 (Paris metni) ve Sounds c and d 4. bölüm (sesli oku), 5. bölüm (bir cümle yaz)."
 },
 { n: 10, title: "A week in İstanbul", skills: ["R", "L", "S"],
   ican: "understand a text and a dialogue about a holiday.",
@@ -250,7 +250,7 @@ lessons: [
     [7, "Sunum: s. 92 kutusu. 17 düzensiz fiili tahtada üç sütunda verin; ritimle tekrar (go-went, buy-bought…)."],
     [6, "Dilbilgisi: Ex. 24 bireysel."],
     [14, "Okuma: Zeynep'in Ankara hafta sonu (Anıtkabir fotoğrafıyla). Ex. 25 metinde fiilleri bulup past hâlini yazma; Ex. 26 doğru/yanlış."],
-    [4, "Hafıza oyunu: Öğretmen fiilin yalın hâlini söyler, sırayla öğrenciler past hâlini söyler; hata yapan oturur."]
+    [4, "Hafıza oyunu: Öğretmen fiilin yalın hâlini söyler, sırayla sıralar hep birlikte past hâlini söyler. Yanlış olursa sınıf doğrusunu tekrar eder ve fiil sonda yeniden sorulur; kimse elenmez."]
   ],
   gather: "Ders kitabı, düzensiz fiil listesi (tahtaya)",
   links: [],
@@ -269,7 +269,7 @@ lessons: [
     [8, "Dilbilgisi: Ex. 27 (olumsuz yap) ve Ex. 28'den ilk 4 madde."],
     [3, "Dinleme öncesi: City Radio kâğıdının 1. bölümü (dinlemeden önce)."],
     [15, "Dinleme: City Radio kaydı (1 dk 47 sn). İlk dinleyiş: 2. bölüm (yerleri işaretle). İkinci dinleyiş: 3 ve 4. bölüm. Kısa kontrol."],
-    [3, "Kapanış: Kayıttaki bir yanlış cümleyi olumsuzla düzelttirin: “Emre didn't go to the museum by train.”"]
+    [3, "Kapanış: Kâğıdın 3. bölümündeki yanlış bir cümleyi (“Emre went to the museum by train.”) olumsuzla düzelttirin, doğrusunu ekletin (“He went by coach.”): “Emre didn't go to the museum by train.”"]
   ],
   gather: "Ders kitabı, City Radio ses dosyası ve kâğıdı (standart ve Challenge)",
   copies: "City Radio: öğrenci başına 1 (çoğunluğa standart, birkaç kişiye Challenge)",
@@ -278,7 +278,7 @@ lessons: [
   graded: "City Radio 3. bölüm (6 madde) kontrolü",
   diff: "Hızlı ya da güçlü öğrenciye Challenge sayfası (kelime kutusu yok). Kayıt hızlı gelirse her bölümden sonra durdurun ya da metni siz okuyun.",
   check: "City Radio 3. bölüm: 6 maddenin 4'ü.",
-  hw: "Ex. 28'in kalan 4 maddesi ve City Radio 5. bölüm."
+  hw: "Ex. 28'in kalan 4 maddesi. (City Radio 5. bölümü ödev vermeyin; sonraki derse kaydı bir kez daha dinletebilirseniz sınıfta yaptırın.)"
 },
 { n: 13, title: "Guess where I was yesterday!", skills: ["S", "G"],
   ican: "ask yes/no and wh- questions about the past and guess places.",
@@ -359,7 +359,7 @@ lessons: [
   prep: "Kartları %100 ölçekle basıp kesin; öğrenci 32'den azsa bazılarına iki kart verin, kart çıkarmayın.",
   links: [{ t: "Theme5_M6_Who_Has_Kartlari", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M6_Who_Has_Kartlari.pdf" }, { t: "M6 Öğretmen anahtarı", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M6_Ogretmen_Anahtari.pdf" }],
   graded: "",
-  diff: "Zorlanan öğrenciye resimli Easy kart; güçlü öğrenciye resimsiz Challenge kart. Zincir durursa öğretmen anahtardaki sırayla ipucu verir.",
+  diff: "Setleri karıştırmayın, yoksa zincir kopar: sınıf zorlanıyorsa resimli Easy seti, güçlüyse resimsiz Challenge seti kullanın. Zorlanan öğrenciye kartını oyundan önce eşiyle okutun. Zincir durursa öğretmen anahtardaki sırayla ipucu verir.",
   check: "Ex. 38: 12 maddenin 9'u.",
   hw: "s. 99 Ex. 40 ve 41."
 },
@@ -375,8 +375,8 @@ lessons: [
     [5, "Düşünme: “Which place in Bursa do you want to visit? Why?” 3 öğrenci; birkaç öğrenciye bildiği başka bir tarihî yeri sorun (R4, S6)."]
   ],
   gather: "A Weekend in Bursa öykü ve alıştırma sayfaları, Bursa resimleri (yansıtma)",
-  copies: "A Weekend in Bursa: öğrenci başına 1 (zorlanana Easier Page, hızlı bitirene Challenge Page)",
-  links: [{ t: "Theme5_M5_A_Weekend_in_Bursa", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M5_A_Weekend_in_Bursa.pdf" }, { t: "M5 Öğretmen anahtarı", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M5_Ogretmen_Anahtari.pdf" }, { t: "Bursa Resimleri klasörü", path: "Robotçuğum/Tema 5 Materyalleri/Bursa Resimleri/" }],
+  copies: "A Weekend in Bursa: öykü (s. 1–3) ve alıştırmalar (s. 4–5) öğrenci başına 1; zorlanan öğrenciye s. 4–5 yerine Easier Page (s. 6); hızlı bitirenler için birkaç Challenge Page (s. 7)",
+  links: [{ t: "Theme5_M5_A_Weekend_in_Bursa", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M5_A_Weekend_in_Bursa.pdf" }, { t: "M5 Öğretmen anahtarı", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M5_Ogretmen_Anahtari.pdf" }, { t: "Bursa resmi 1", path: "Robotçuğum/Tema 5 Materyalleri/Bursa Resimleri/Bursa_1.jpg" }, { t: "2", path: "Robotçuğum/Tema 5 Materyalleri/Bursa Resimleri/Bursa_2.jpg" }, { t: "3", path: "Robotçuğum/Tema 5 Materyalleri/Bursa Resimleri/Bursa_3.jpg" }, { t: "4", path: "Robotçuğum/Tema 5 Materyalleri/Bursa Resimleri/Bursa_4.jpg" }, { t: "5", path: "Robotçuğum/Tema 5 Materyalleri/Bursa Resimleri/Bursa_5.jpg" }, { t: "6", path: "Robotçuğum/Tema 5 Materyalleri/Bursa Resimleri/Bursa_6.jpg" }],
   graded: "B ve D bölümleri kontrolü",
   diff: "Easier Page (kelime kutulu) ve Challenge Page (question tags, who/which/where, kartpostal) hazır.",
   check: "B bölümü: 6 maddenin 5'i doğru ve yanlışları düzeltilmiş.",
