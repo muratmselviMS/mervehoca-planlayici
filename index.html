@@ -111,6 +111,16 @@ h2.alt{font-size:17px;margin:0 0 8px}
 .ok{color:light-dark(#1f7a4f,#7fd6a8);font-weight:700}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1.5px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.5em;color:var(--mute)}}
 @media(max-width:700px){.days{grid-template-columns:minmax(0,1fr)}.days .detail{order:-1}.days .list{max-height:260px;overflow:auto}}
+.gunler{display:flex;gap:10px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.gunler::-webkit-scrollbar{display:none}
+.gun{flex:0 0 100%;min-height:calc(100vh - 250px);min-height:calc(100dvh - 250px);scroll-snap-align:start;scroll-snap-stop:always;background:var(--paper);border:1.5px solid var(--line);padding:8px 14px}
+.gun h2 small{font-size:12px;font-weight:400;color:var(--mute);margin-left:4px}
+.gd{border-top:1px solid var(--soft);padding:4px 0 9px}.gd .ttl{margin-block:-3px -8px}.gd h3{font-size:15px;margin:10px 0 4px}.gd .kod{font-size:12px;font-weight:600;margin:3px 0}
+.gunbar{position:sticky;top:0;z-index:2;background:var(--bg);margin:0;padding:8px 0;flex-wrap:nowrap}.gunbar button{flex:1;padding-inline:4px}
+.gunsatir{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.gunsatir .bar{margin:0;flex-wrap:nowrap}
+#view:has(.gunler) :is(.quote,.who),#view:has(.gunler)>.crumb,.gunsatir .crumb{display:none}
+aside:not(.open)~main #view:has(.gunler)>.printbar:first-child{margin-top:-56px}
+@media(max-width:700px){.cal{min-width:0!important;grid-template-columns:repeat(5,100%);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.cal>div{scroll-snap-align:start;scroll-snap-stop:always}}
 @media(pointer:coarse){button,.lk,.ttl,.nav,.isl,#tema,.cal .ev{min-height:44px}.lk{padding-inline:11px}.bar button,button.lk{min-width:44px}}
 </style>
 
@@ -128,6 +138,6 @@ h2.alt{font-size:17px;margin:0 0 8px}
 <script src="tema-14.js"></script>
 <script src="tema-15.js"></script>
 <script src="tema-16.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

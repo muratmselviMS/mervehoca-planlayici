@@ -95,8 +95,34 @@ function listDetail(nums, sel, title, crumb, quote, who, back) {
   ${detail(L(cur))}</div>`;
 }
 
+// Telefonda günler yan yana sayfalar hâlinde durur, sağa sola kaydırılır
+const TEL = matchMedia('(max-width:700px)');
+const gunBar = () => `<div class="bar seg gunbar">${P.days.filter(d => d.week === weekNo).map(d => `<button data-day="${d.id}" aria-pressed="${d.id===dayId}">${esc(C().days[d.slot])}</button>`).join('')}</div>`;
+function gunler(icerik) {
+  if (P.days.find(d => d.id === dayId)?.week !== weekNo) dayId = P.days.find(d => d.week === weekNo).id;
+  return `<div class="gunsatir">${clsBar()}<div class="gunust">${weekBar()}</div></div>${gunBar()}
+  <div class="gunler" role="group" aria-label="Günler">${P.days.map(d => `<section class="gun" data-gun="${d.id}" data-hafta="${d.week}" aria-label="${esc(lab(d))}"><h2 class="alt">${esc(C().days[d.slot])} <small>${d.week}. Hafta · ${d.lessons.length} ders</small></h2>${d.lessons.map(n => icerik(L(n))).join('')}</section>`).join('')}</div>`;
+}
+const dersAd = l => `<button class="nav ttl" data-open="${l.n}">Ders ${l.n} · ${en(l.title)} ${done[l.n]?'<span class="ok">✓</span>':''}</button><div style="margin:3px 0">${l.skills.map(chip).join(' ')}</div>`;
+const haftaKart = l => `<div class="gd">${dersAd(l)}<div class="crumb" lang="en">I can ${esc(l.ican)}</div><div class="kod">${esc(codes(l))}</div><div>${links(l)}</div></div>`;
+const planKart = l => `<div class="gd">${dersAd(l)}<p class="ican" lang="en">I can ${esc(l.ican)}</p><div class="kv"><b>Kazanım</b> <strong>${esc(codes(l))}</strong></div><h3>Adımlar</h3><ol class="steps">${l.steps.map(s => `<li>${esc(s[1].split(':')[0])}, ${s[0]} dk</li>`).join('')}</ol><div class="kv"><b>Hazırla</b> ${esc(l.gather)}</div>${links(l) ? `<div class="kv">${links(l)}</div>` : ''}${l.graded ? `<div class="kv"><b>Değerlendirme</b> ${esc(l.graded)}</div>` : ''}</div>`;
+const kaydir = (g, davranis) => { const s = $('#view .gunler'), e = s?.querySelector(`[data-gun="${g}"]`); if (e) s.scrollTo({ left: e.offsetLeft - s.offsetLeft, behavior: davranis }); };
+let durus;
+function kaydirildi(s) {
+  const g = [...s.children].reduce((x, y) => Math.abs(y.offsetLeft - s.offsetLeft - s.scrollLeft) < Math.abs(x.offsetLeft - s.offsetLeft - s.scrollLeft) ? y : x);
+  if (g.dataset.gun !== dayId) {
+    dayId = g.dataset.gun; weekNo = +g.dataset.hafta;
+    store.set('week', weekNo); store.set('day', dayId);
+    $('#view .gunust').innerHTML = weekBar(); $('#view .gunbar').outerHTML = gunBar();
+  }
+  // Uzun günden kısa güne geçince ekran boş kalmasın
+  clearTimeout(durus);
+  durus = setTimeout(() => { if (s.isConnected && g.getBoundingClientRect().bottom < innerHeight * .4) $('#view .gunsatir').scrollIntoView(); }, 160);
+}
+
 const views = {
   week() {
+    if (TEL.matches) return head('‹ Ünite Takvimi', 'Bu <em>Hafta</em>', P.quotes[0][0], P.quotes[0][1]) + gunler(haftaKart);
     const ds = P.days.filter(d => d.week === weekNo);
     return head('‹ Ünite Takvimi', 'Bu <em>Hafta</em>', P.quotes[0][0], P.quotes[0][1]) + clsBar() + weekBar() +
     `<p class="crumb">Bir derse dokunun, ayrıntısı açılır. Haftada 10 saat: 4 + 3 + 3.</p>
@@ -107,6 +133,7 @@ const views = {
       <div class="crumb" lang="en">I can ${esc(l.ican)}</div><div style="font-size:12px;font-weight:600;margin:3px 0">${esc(codes(l))}</div><div>${links(l)}</div></div>`; }).join('')}</td>`).join('')}</tr></tbody></table></div>`;
   },
   plans() {
+    if (TEL.matches) return head('‹ Ünite Takvimi', 'Ders <em>Planları</em>', P.quotes[1][0], P.quotes[1][1]) + gunler(planKart);
     const ds = P.days.filter(d => d.week === weekNo);
     if (!ds.find(d => d.id === dayId)) dayId = ds[0].id;
     const day = ds.find(d => d.id === dayId), ls = day.lessons.map(L);
@@ -172,7 +199,7 @@ function printContent() {
   }
   if (current === 'lesson') return { name: `Tema${P.no}_Ders${sel}`, title: `Tema ${P.no} · Ders ${sel}`, html: detail(L(sel)) };
   const v = document.createElement('div'); v.innerHTML = $('#view').innerHTML;
-  v.querySelectorAll('.printbar,.bar,.quote,.who,.crumb,.list').forEach(e => e.remove());
+  v.querySelectorAll(`.printbar,.bar,.quote,.who,.crumb,.list,.gun:not([data-hafta="${weekNo}"])`).forEach(e => e.remove());
   const t = { week: 'Bu_Hafta', unit: 'Unite_Takvimi', defter: 'Sinif_Defteri', copies: 'Fotokopi_Listesi', outcomes: 'Kazanimlar', notes: 'Notlar' }[current] || current;
   return { name: `Tema${P.no}_${C().name.replace('/','')}_${t}`, title: `${C().name} · Tema ${P.no}`, html: v.innerHTML };
 }
@@ -186,6 +213,7 @@ function printView(btn) {
 :root{color-scheme:light}body{background:#fff;padding:16px;font-size:13px}button,input[type=checkbox],label:has(.done){display:none!important}.lk{display:inline;border:0;padding:0 8px 0 0}
 .detail{border:1.5px solid #222;background:#fff;break-inside:avoid;margin:0 0 14px;padding:12px 14px}.ican{font-size:19px}.steps li{margin:1px 0}
 h1{font-size:34px}table.grid{font-size:12px}.cal{grid-template-columns:repeat(5,1fr)!important}.cal>div{min-height:0}.scroll{overflow:visible}.scroll>*{min-width:0!important}
+.gunler{display:block}.gun{margin:0 0 16px}.ttl{display:block!important;border:0;min-height:0}
 @page{size:A4;margin:12mm}@media print{body{padding:0}}</style></head>
 <body><h2 style="font:700 18px Inter,sans-serif;margin:0 0 10px">${esc(c.title)}</h2>${c.html}
 </body></html>`;
@@ -229,7 +257,7 @@ function render() {
   else if (/^skill-\w+$/.test(h)) { current = h; }
   else current = views[h] ? h : 'week';
   let html;
-  if (current === 'lesson') { const d = dayOf(sel); weekNo = d.week; html = listDetail(P.lessons.map(l=>l.n), sel, 'Ders <em>Ayrıntısı</em>', '‹ Ders Planları', P.quotes[6][0], P.quotes[6][1], `<button data-go="plans">‹ Ders Planlarına dön</button>`); }
+  if (current === 'lesson') { const d = dayOf(sel); weekNo = d.week; dayId = d.id; html = listDetail(P.lessons.map(l=>l.n), sel, 'Ders <em>Ayrıntısı</em>', '‹ Ders Planları', P.quotes[6][0], P.quotes[6][1], `<button data-go="plans">‹ Ders Planlarına dön</button>`); }
   else if (current.startsWith('skill-')) {
     const s = P.skills.find(k => 'skill-' + k.id === current);
     const nums = P.lessons.filter(l => l.skills.includes(s.id)).map(l => l.n);
@@ -237,6 +265,8 @@ function render() {
   } else html = views[current]();
   const pb = `<div class="bar printbar"><button data-print="1">Çıktı al</button><span class="crumb" data-ps></span></div>`;
   $('#view').innerHTML = pb + html + pb;
+  const serit = $('#view .gunler');
+  if (serit) { kaydir(dayId, 'instant'); serit.addEventListener('scroll', () => kaydirildi(serit), { passive: true }); }
   document.querySelectorAll('aside .nav').forEach(b => b.setAttribute('aria-current', b.dataset.v === current || (current==='lesson' && b.dataset.v==='plans')));
   store.set('week', weekNo); store.set('day', dayId);
   if (oz) $('#view').querySelector(`[data-${oz[0]}="${CSS.escape(oz[1])}"]`)?.focus({ preventScroll: true });
@@ -252,7 +282,7 @@ document.addEventListener('click', e => {
     else git('ders-' + t.dataset.open);
   }
   else if (t.dataset.wk) { weekNo = Math.min(weeks(), Math.max(1, weekNo + +t.dataset.wk)); dayId = P.days.find(d=>d.week===weekNo).id; render(); }
-  else if (t.dataset.day) { dayId = t.dataset.day; render(); }
+  else if (t.dataset.day) { if ($('#view .gunler')) kaydir(t.dataset.day, matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'); else { dayId = t.dataset.day; render(); } }
   else if (t.dataset.cal) { store.set('cal', t.dataset.cal); render(); }
   else if (t.dataset.go) git(t.dataset.go);
   else if (t.dataset.print) printView(t);
@@ -265,6 +295,7 @@ document.addEventListener('change', e => {
   if (t.dataset.copy) { const c = store.get('copies', {}); c[t.dataset.copy] = t.checked; store.set('copies', c); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'notes') store.set('notes', e.target.value); });
+TEL.addEventListener('change', render);
 addEventListener('hashchange', () => {
   render();
   if (ileri) { ileri = false; basa(); } else scrollTo(0, yer[location.hash.slice(1)] || 0);
