@@ -33,7 +33,8 @@ const tur = p => /\.pdf$/i.test(p) ? 'PDF' : /\.pptx?$/i.test(p) ? 'sunu, iner' 
 // Üstünde okul adı yazan kâğıtlar siteye konmadı, yalnız adı görünür
 const SITEDE_YOK = /Exam_Practice/;
 const lk = (t, p) => p && SITEDE_YOK.test(p) ? `<span class="lk" title="${esc(p)}">${esc(t)} <small>(bilgisayarda)</small></span>` : p ? `<a class="lk" href="${esc(dosya(p))}" target="_blank" rel="noopener" title="${esc(p)}">${esc(t)} <small>(${tur(p)})</small></a>` : `<span class="lk">${esc(t)}</span>`;
-const links = l => (l.links || []).map(x => lk(x.t, x.path)).join('');
+const links = l => (l.video ? `<a class="lk" href="https://youtu.be/${esc(l.video.id)}" target="_blank" rel="noopener"><span lang="en">${esc(l.video.t)}</span> <small>(YouTube)</small></a>` : '') + (l.links || []).map(x => lk(x.t, x.path)).join('');
+const film = l => l.video ? `<figure class="film"><iframe src="https://www.youtube-nocookie.com/embed/${esc(l.video.id)}?rel=0" title="${esc(l.video.t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${l.video.not ? `<figcaption>${esc(l.video.not)}</figcaption>` : ''}</figure>` : '';
 let weekNo = store.get('week', 1);
 let dayId = store.get('day', P.days[0].id);
 
@@ -81,6 +82,7 @@ function detail(l) {
     <div class="kv"><b>Hazırla</b> ${esc(l.gather)}</div>
     ${l.copies ? `<div class="kv"><b>Fotokopi</b> ${esc(l.copies)}</div>` : ''}
     <div class="kv"><b>Materyal</b> ${links(l) || '<span class="crumb">Ders kitabı ve tahta</span>'}</div>
+    ${film(l)}
     ${l.diff ? `<div class="kv"><b>Farklılaştırma</b> ${esc(l.diff)}</div>` : ''}
     <div class="kv"><b>Kontrol</b> ${esc(l.check)}</div>
     ${l.hw ? `<div class="kv"><b>Ödev</b> ${esc(l.hw)}</div>` : ''}
@@ -213,7 +215,7 @@ function printView(btn) {
 :root{color-scheme:light}body{background:#fff;padding:16px;font-size:13px}button,input[type=checkbox],label:has(.done){display:none!important}.lk{display:inline;border:0;padding:0 8px 0 0}
 .detail{border:1.5px solid #222;background:#fff;break-inside:avoid;margin:0 0 14px;padding:12px 14px}.ican{font-size:19px}.steps li{margin:1px 0}
 h1{font-size:34px}table.grid{font-size:12px}.cal{grid-template-columns:repeat(5,1fr)!important}.cal>div{min-height:0}.scroll{overflow:visible}.scroll>*{min-width:0!important}
-.gunler{display:block}.gun{margin:0 0 16px}.ttl{display:block!important;border:0;min-height:0}
+.gunler{display:block}.gun{margin:0 0 16px}.ttl{display:block!important;border:0;min-height:0}.film{display:none}
 @page{size:A4;margin:12mm}@media print{body{padding:0}}</style></head>
 <body><h2 style="font:700 18px Inter,sans-serif;margin:0 0 10px">${esc(c.title)}</h2>${c.html}
 </body></html>`;

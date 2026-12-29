@@ -274,6 +274,7 @@ lessons: [
   gather: "Ders kitabı, City Radio ses dosyası ve kâğıdı (standart ve Challenge)",
   copies: "City Radio: öğrenci başına 1 (çoğunluğa standart, birkaç kişiye Challenge)",
   prep: "City Radio kaydını dersten önce bir kez dinleyin; kayıt dinlenerek kontrol edilmedi.",
+  video: { id: "vzCb_cZBamk", t: "Deeds of Ed and Did", not: "Süre 2 dk 37 sn. Soru cümlesinde fiilin neden yalın hâle döndüğünü gösterir. 1.44'te ekrana gelen hatalı cümleyi sınıfa buldurabilirsiniz." },
   links: [{ t: "Theme5_M4_City_Radio.mp3", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M4_City_Radio.mp3" }, { t: "City Radio kâğıdı", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M4_City_Radio_Kagit.pdf" }, { t: "M4 Öğretmen anahtarı", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_M4_Ogretmen_Anahtari.pdf" }],
   graded: "City Radio 3. bölüm (6 madde) kontrolü",
   diff: "Hızlı ya da güçlü öğrenciye Challenge sayfası (kelime kutusu yok). Kayıt hızlı gelirse her bölümden sonra durdurun ya da metni siz okuyun.",
