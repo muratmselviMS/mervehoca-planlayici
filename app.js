@@ -33,8 +33,8 @@ const tur = p => /\.pdf$/i.test(p) ? 'PDF' : /\.pptx?$/i.test(p) ? 'sunu, iner' 
 // Üstünde okul adı yazan kâğıtlar siteye konmadı, yalnız adı görünür
 const SITEDE_YOK = /Exam_Practice/;
 const lk = (t, p) => p && SITEDE_YOK.test(p) ? `<span class="lk" title="${esc(p)}">${esc(t)} <small>(bilgisayarda)</small></span>` : p ? `<a class="lk" href="${esc(dosya(p))}" target="_blank" rel="noopener" title="${esc(p)}">${esc(t)} <small>(${tur(p)})</small></a>` : `<span class="lk">${esc(t)}</span>`;
-const links = l => (l.video ? `<a class="lk" href="https://youtu.be/${esc(l.video.id)}" target="_blank" rel="noopener"><span lang="en">${esc(l.video.t)}</span> <small>(YouTube)</small></a>` : '') + (l.links || []).map(x => lk(x.t, x.path)).join('');
-const film = l => l.video ? `<figure class="film"><iframe src="https://www.youtube-nocookie.com/embed/${esc(l.video.id)}?rel=0" title="${esc(l.video.t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${l.video.not ? `<figcaption>${esc(l.video.not)}</figcaption>` : ''}</figure>` : '';
+const links = l => (l.videolar || []).map(v => `<a class="lk" href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener"><span lang="en">${esc(v.t)}</span> <small>(YouTube)</small></a>`).join('') + (l.links || []).map(x => lk(x.t, x.path)).join('');
+const film = l => (l.videolar || []).map(v => `<figure class="film"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?rel=0" title="${esc(v.t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${v.not ? `<figcaption>${esc(v.not)}</figcaption>` : ''}</figure>`).join('');
 let weekNo = store.get('week', 1);
 let dayId = store.get('day', P.days[0].id);
 
