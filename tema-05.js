@@ -296,6 +296,7 @@ lessons: [
   gather: "Ders kitabı, Guess Where I Was harita, kart ve grup kâğıtları",
   copies: "Guess Where I Was: grup başına 1 takım (harita + Level 1 ipucu kartları ya da Level 2 yer kartları + grup kâğıdı)",
   links: [{ t: "Theme5_Guess_Where_I_Was", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_Guess_Where_I_Was.pdf" }, { t: "Öğretmen notu", path: "Robotçuğum/Tema 5 Materyalleri/Theme5_Guess_Where_I_Was_Ogretmen_Notu.pdf" }],
+  videolar: [{ id: "xMGCCBJjr6o", t: "Deeds of Ed and Did 3: Who Took the Suitcase?", not: "Süre 2 dk 25 sn. Who işi yapanı sorduğunda did'in sorudan çıkıp cevapta nasıl geri döndüğünü gösterir. 0.54'te ekrana gelen hatalı cümleyi sınıfa buldurabilirsiniz." }],
   graded: "Konuşma gözlemi: 5 yeni öğrenci",
   diff: "Destek: Level 1 hazır ipucu kartları. Genişletme: Level 2, öğrenci yeri görür ve kendi ipucunu uydurur (yıllık plandaki farklılaştırma etkinliği).",
   check: "Grup kâğıdındaki cümlede past simple ve yer adı doğru.",
